@@ -133,10 +133,11 @@
         .shree-ganesh {
             font-size: 1.15rem;
             font-weight: 600;
-            color: var(--primary-crimson);
-            letter-spacing: 2px;
             margin-bottom: 0.5rem;
             display: block;
+            color: #fff7df;
+            letter-spacing: 0.08em;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
         }
 
         .couple-title {
@@ -576,6 +577,291 @@
             margin: 0 auto 1.25rem;
         }
 
+        /* Envelope Opening */
+        .envelope-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: grid;
+            place-items: center;
+            padding: 1.5rem;
+            background:
+                radial-gradient(circle at 50% 35%, rgba(231, 197, 104, 0.22), transparent 18rem),
+                #fbf5e9;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .envelope-overlay.opened {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .envelope-wrap {
+            width: min(330px, 82vw);
+            text-align: center;
+            cursor: pointer;
+            perspective: 900px;
+        }
+
+        .envelope {
+            position: relative;
+            height: 210px;
+            border-radius: 10px;
+            background: var(--primary-crimson);
+            box-shadow: 0 22px 48px rgba(80, 39, 24, 0.24);
+            overflow: hidden;
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 120px;
+            background: #f7eedc;
+            clip-path: polygon(0 100%, 50% 0, 100% 100%);
+            z-index: 2;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 125px;
+            background: #a32948;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top;
+            transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 3;
+        }
+
+        .envelope-overlay.opening .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .invitation-seal {
+            position: absolute;
+            left: 50%;
+            top: 103px;
+            z-index: 5;
+            width: 58px;
+            height: 58px;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: var(--gold-gradient);
+            border: 3px solid #fff4d2;
+            box-shadow: 0 6px 16px rgba(80, 39, 24, 0.25);
+            font-size: 1.35rem;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .envelope-overlay.opening .invitation-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.7);
+        }
+
+        .envelope-prompt {
+            margin-top: 1.1rem;
+            color: var(--primary-crimson);
+            font-family: 'Rozha One', serif;
+            font-size: 1.18rem;
+        }
+
+        .personal-welcome {
+            display: none;
+            margin: -0.15rem auto 1.15rem;
+            max-width: 420px;
+            color: var(--primary-crimson);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* Wedding Wish Wall */
+        .wish-wall {
+            margin-top: 1.5rem;
+            border: 1px solid var(--border-gold);
+            border-radius: 20px;
+            padding: 1.5rem;
+            background:
+                radial-gradient(circle at 12% 20%, rgba(189, 139, 46, 0.12), transparent 8rem),
+                repeating-linear-gradient(45deg, rgba(142, 24, 53, 0.025) 0 1px, transparent 1px 16px),
+                #fffaf0;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .wish-wall .event-title {
+            margin-bottom: 0.35rem;
+        }
+
+        .wish-wall-subtitle {
+            color: var(--text-muted);
+            font-size: 0.86rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .wish-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem;
+        }
+
+        .wish-note {
+            min-height: 150px;
+            padding: 1.2rem 1.1rem 1rem;
+            border: 0;
+            border-radius: 3px 14px 5px 12px;
+            background: #fff2a8;
+            box-shadow: 5px 8px 16px rgba(80, 39, 24, 0.13);
+            transform: rotate(-1deg);
+            position: relative;
+        }
+
+        .wish-note:nth-child(2n) {
+            background: #ffd9df;
+            transform: rotate(1.2deg);
+        }
+
+        .wish-note:nth-child(3n) {
+            background: #dcebd8;
+            transform: rotate(-0.6deg);
+        }
+
+        .wish-note::before {
+            content: "";
+            position: absolute;
+            top: -7px;
+            left: 50%;
+            width: 58px;
+            height: 18px;
+            transform: translateX(-50%) rotate(-2deg);
+            background: rgba(255, 255, 255, 0.55);
+            border-left: 1px solid rgba(189, 139, 46, 0.12);
+            border-right: 1px solid rgba(189, 139, 46, 0.12);
+        }
+
+        .wish-note-message {
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .wish-note-author {
+            margin-top: 0.75rem;
+            color: var(--primary-crimson);
+            font-family: 'Rozha One', serif;
+            text-align: right;
+        }
+
+        .wish-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            padding: 1.25rem 0.5rem;
+        }
+
+        .ring-game {
+            text-align: center;
+        }
+
+        .ring-game-intro {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            max-width: 560px;
+            margin: 0 auto 1rem;
+        }
+
+        .ring-game-board {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 0.5rem;
+            width: min(100%, 430px);
+            margin: 0 auto;
+        }
+
+        .ring-tile {
+            aspect-ratio: 1;
+            min-width: 0;
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            background: linear-gradient(145deg, #fffdf7, #f3e7d2);
+            box-shadow: 0 3px 8px rgba(80, 39, 24, 0.09);
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .ring-tile:not(:disabled):hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(80, 39, 24, 0.15);
+        }
+
+        .ring-tile:focus-visible,
+        .ring-restart:focus-visible {
+            outline: 3px solid var(--accent-gold);
+            outline-offset: 3px;
+        }
+
+        .ring-tile:disabled {
+            cursor: default;
+        }
+
+        .ring-tile.missed {
+            background: #f0e9df;
+            color: #a0968e;
+            box-shadow: none;
+        }
+
+        .ring-tile.found {
+            background: #fff2a8;
+            border-color: var(--accent-gold);
+            color: var(--primary-crimson);
+            animation: ringFound 0.6s ease both;
+        }
+
+        .ring-tile.revealed {
+            background: #dcebd8;
+            border-color: var(--secondary-paithani);
+            color: var(--secondary-paithani);
+        }
+
+        @keyframes ringFound {
+            50% {
+                transform: scale(1.12);
+            }
+        }
+
+        .ring-game-status {
+            min-height: 1.75rem;
+            margin: 0.9rem 0;
+            color: var(--primary-crimson);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .ring-game-attempts {
+            margin-bottom: 0.75rem;
+            color: var(--secondary-paithani);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .ring-restart {
+            margin: 0 auto;
+        }
+
+        .ring-restart[hidden] {
+            display: none;
+        }
+
         footer {
             text-align: center;
             font-size: 0.85rem;
@@ -591,6 +877,18 @@
                 radial-gradient(ellipse at 92% 38%, rgba(23, 76, 67, 0.07), transparent 28rem),
                 repeating-linear-gradient(135deg, rgba(142, 24, 53, 0.018) 0 1px, transparent 1px 18px),
                 var(--bg-cream);
+        }
+
+        body > .container {
+            opacity: 0;
+            transform: scale(0.97);
+            transform-origin: center top;
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+
+        body.invitation-revealed > .container {
+            opacity: 1;
+            transform: scale(1);
         }
 
         .container {
@@ -650,12 +948,6 @@
             height: 100%;
             object-fit: cover;
             object-position: center 54%;
-        }
-
-        .shree-ganesh {
-            color: #fff7df;
-            letter-spacing: 0.08em;
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
         }
 
         .couple-title {
@@ -826,6 +1118,7 @@
                 padding: 3.5rem 1rem 2rem;
                 margin-bottom: 1.25rem;
                 border-radius: 22px;
+                justify-content: space-between;
             }
 
             .couple-title {
@@ -857,6 +1150,27 @@
                 max-width: none;
                 padding: 0.85rem 1rem;
             }
+
+            .wish-wall {
+                padding: 1.25rem 1rem;
+            }
+
+            .wish-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ring-game-board {
+                gap: 0.35rem;
+            }
+
+            .ring-tile {
+                border-radius: 9px;
+                font-size: 1rem;
+            }
+
+            .shree-ganesh {
+                font-size: 0.4rem;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -880,6 +1194,18 @@
 
 <body>
 
+    <!-- ANIMATED ENVELOPE OPENING -->
+    <div class="envelope-overlay" id="envelopeOverlay" role="dialog" aria-label="लग्नपत्रिका उघडा">
+        <div class="envelope-wrap" id="envelopeWrap" role="button" tabindex="0"
+            aria-label="लग्नपत्रिका उघडण्यासाठी क्लिक करा">
+            <div class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="invitation-seal"><i class="fa-solid fa-heart"></i></div>
+            </div>
+            <p class="envelope-prompt">लग्नपत्रिका उघडण्यासाठी टॅप करा</p>
+        </div>
+    </div>
+
     <!-- Audio Toggle -->
     <button class="music-toggle" id="musicBtn" title="संगीत सुरू करण्यासाठी क्लिक करा"
         aria-label="Start Background Music" aria-pressed="false">
@@ -896,6 +1222,7 @@
             <img class="hero-image"
                 src="https://plus.unsplash.com/premium_photo-1682092632793-c7d75b23718e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
                 alt="" fetchpriority="high">
+            <p class="personal-welcome" id="personalWelcome"></p>
             <div class="god-blessings">
                 <span class="shree-ganesh">॥ श्री भवानी माता प्रसन्न ॥</span>
                 <span class="shree-ganesh">॥ श्री गणेशाय नमः ॥</span>
@@ -1075,6 +1402,31 @@
             </form>
         </div>
 
+        <!-- HIDDEN RING GAME -->
+        <section class="card ring-game" id="ringGame" data-aos="fade-up" data-aos-duration="800">
+            <div class="badge"><i class="fa-solid fa-ring"></i> छोटासा खेळ</div>
+            <h2 class="event-title" style="font-size: 1.45rem;">अंगठी कुठे लपली आहे?</h2>
+            <p class="ring-game-intro">
+                ३६ चौकटींपैकी एका चौकटीत अंगठी लपली आहे. ती शोधण्यासाठी ६ संधी आहेत; प्रत्येक प्रयत्नानंतर जवळ किंवा दूर असा इशारा मिळेल!
+            </p>
+            <p class="ring-game-attempts" id="ringAttempts" aria-live="polite"></p>
+            <div class="ring-game-board" id="ringGameBoard" role="group" aria-label="अंगठी शोधण्याच्या चौकटी"></div>
+            <p class="ring-game-status" id="ringGameStatus" aria-live="polite">चौकट निवडून अंगठी शोधा.</p>
+            <button type="button" class="btn btn-primary ring-restart" id="ringRestart" hidden>
+                <i class="fa-solid fa-rotate-right"></i> पुन्हा खेळा
+            </button>
+        </section>
+
+        <!-- WEDDING WISH WALL -->
+        <section class="wish-wall" id="wishWall" data-aos="fade-up" data-aos-duration="800">
+            <div class="badge"><i class="fa-solid fa-note-sticky"></i> शुभेच्छा फलक</div>
+            <h2 class="event-title" style="font-size: 1.45rem;">आपल्या प्रेमळ शुभेच्छा</h2>
+            <p class="wish-wall-subtitle">RSVP पाठवताना दिलेली शुभेच्छा या सुंदर नोंदींमध्ये दिसेल.</p>
+            <div class="wish-grid" id="wishGrid">
+                <p class="wish-empty" id="wishEmpty" aria-live="polite">शुभेच्छा लोड होत आहेत...</p>
+            </div>
+        </section>
+
         <!-- FOOTER -->
         <footer>
             <p
@@ -1123,9 +1475,208 @@
             easing: 'ease-out-cubic'
         });
 
+        // Hidden ring game
+        const ringGameBoard = document.getElementById("ringGameBoard");
+        const ringAttempts = document.getElementById("ringAttempts");
+        const ringGameStatus = document.getElementById("ringGameStatus");
+        const ringRestart = document.getElementById("ringRestart");
+        const ringBoardSize = 6;
+        const ringMaxAttempts = 6;
+        let hiddenRingIndex = 0;
+        let ringAttemptsLeft = ringMaxAttempts;
+        let ringGameFinished = false;
+
+        function updateRingAttempts() {
+            ringAttempts.textContent = `संधी शिल्लक: ${ringAttemptsLeft} / ${ringMaxAttempts}`;
+        }
+
+        function revealRing(tile, label) {
+            tile.classList.add("revealed");
+            tile.textContent = "💍";
+            tile.setAttribute("aria-label", label);
+            tile.disabled = true;
+        }
+
+        function createRingTile(index) {
+            const tile = document.createElement("button");
+            tile.type = "button";
+            tile.className = "ring-tile";
+            tile.textContent = "✧";
+            tile.setAttribute("aria-label", `गूढ चौकट ${index + 1}`);
+            tile.addEventListener("click", () => {
+                if (ringGameFinished || tile.disabled) return;
+
+                tile.disabled = true;
+                ringAttemptsLeft--;
+                updateRingAttempts();
+
+                if (index === hiddenRingIndex) {
+                    ringGameFinished = true;
+                    tile.classList.add("found");
+                    tile.textContent = "💍";
+                    tile.setAttribute("aria-label", `चौकट ${index + 1} — अंगठी सापडली`);
+                    ringGameStatus.textContent = `शाब्बास! ${ringMaxAttempts - ringAttemptsLeft} प्रयत्नांत अंगठी सापडली!`;
+                    ringRestart.hidden = false;
+                    return;
+                }
+
+                tile.classList.add("missed");
+                tile.textContent = "×";
+                tile.setAttribute("aria-label", `चौकट ${index + 1} — रिकामी`);
+
+                if (ringAttemptsLeft === 0) {
+                    ringGameFinished = true;
+                    const hiddenTile = ringGameBoard.querySelector(`[data-index="${hiddenRingIndex}"]`);
+                    revealRing(hiddenTile, `चौकट ${hiddenRingIndex + 1} — अंगठी इथे होती`);
+                    ringGameStatus.textContent = "संधी संपल्या! अंगठी कुठे लपली होती ते पाहा आणि पुन्हा प्रयत्न करा.";
+                    ringRestart.hidden = false;
+                    return;
+                }
+
+                const rowDistance = Math.abs(Math.floor(index / ringBoardSize) - Math.floor(hiddenRingIndex / ringBoardSize));
+                const columnDistance = Math.abs((index % ringBoardSize) - (hiddenRingIndex % ringBoardSize));
+                const distance = rowDistance + columnDistance;
+                const hint = distance <= 2 ? "अगदी जवळ!" : distance <= 4 ? "जवळ येत आहात." : distance <= 6 ? "थोडी दूर आहे." : "खूप दूर आहात.";
+                ringGameStatus.textContent = `चुकलं! ${hint}`;
+            });
+            tile.dataset.index = String(index);
+            return tile;
+        }
+
+        function startRingGame() {
+            hiddenRingIndex = Math.floor(Math.random() * ringBoardSize * ringBoardSize);
+            ringAttemptsLeft = ringMaxAttempts;
+            ringGameFinished = false;
+            ringGameBoard.replaceChildren();
+            ringAttempts.textContent = `संधी शिल्लक: ${ringAttemptsLeft} / ${ringMaxAttempts}`;
+            ringGameStatus.textContent = "चौकट निवडून अंगठी शोधा.";
+            ringRestart.hidden = true;
+
+            for (let index = 0; index < ringBoardSize * ringBoardSize; index++) {
+                ringGameBoard.appendChild(createRingTile(index));
+            }
+        }
+
+        ringRestart.addEventListener("click", startRingGame);
+        startRingGame();
+
+        // Animated envelope opening
+        const envelopeOverlay = document.getElementById("envelopeOverlay");
+        const envelopeWrap = document.getElementById("envelopeWrap");
+
+        function openEnvelope() {
+            if (envelopeOverlay.classList.contains("opened")) return;
+            envelopeOverlay.classList.add("opening");
+            window.setTimeout(() => {
+                document.body.classList.add("invitation-revealed");
+                envelopeOverlay.classList.add("opened");
+                document.body.style.overflow = "";
+            }, 950);
+        }
+
+        envelopeWrap.addEventListener("click", openEnvelope);
+        envelopeWrap.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openEnvelope();
+            }
+        });
+        document.body.style.overflow = "hidden";
+
+        // Personalized welcome from ?name=Rahul
+        const urlParams = new URLSearchParams(window.location.search);
+        const guestNameParam = (urlParams.get("name") || urlParams.get("guest") || "").trim();
+        const personalWelcome = document.getElementById("personalWelcome");
+        const guestNameInput = document.getElementById("guestName");
+
+        if (guestNameParam) {
+            const safeGuestName = guestNameParam.slice(0, 60);
+            personalWelcome.textContent = `ॐ नमः ॥ ${safeGuestName}, आपल्या स्नेहपूर्ण उपस्थितीसाठी हार्दिक स्वागत!`;
+            personalWelcome.style.display = "block";
+            guestNameInput.value = safeGuestName;
+        }
+
+        // Wedding wish wall
+        const wishGrid = document.getElementById("wishGrid");
+        const wishEmpty = document.getElementById("wishEmpty");
+        let wishCache = [];
+
+        function renderWishes() {
+            wishGrid.querySelectorAll(".wish-note").forEach(note => note.remove());
+
+            if (wishCache.length === 0) {
+                wishEmpty.textContent = "अद्याप शुभेच्छा नोंदवलेल्या नाहीत. पहिली शुभेच्छा आपली असू द्या!";
+                wishEmpty.style.display = "block";
+                return;
+            }
+
+            wishEmpty.style.display = "none";
+            wishCache.forEach(wish => {
+                const note = document.createElement("article");
+                note.className = "wish-note";
+
+                const message = document.createElement("p");
+                message.className = "wish-note-message";
+                message.textContent = wish.message;
+
+                const author = document.createElement("p");
+                author.className = "wish-note-author";
+                author.textContent = `— ${wish.name}`;
+
+                note.append(message, author);
+                wishGrid.appendChild(note);
+            });
+        }
+
         // 2. Google Apps Script Web App Endpoint
         // const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwJKJb_x9U1J9C8JmFVry2JGsVx2DFIfHn5MyYNklSM7As2SyY3s_KcV-93WX469Gy9/exec";
-        const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxb_0-EtBUhogdVmAl1s7-w80RbDrUWmr0eDHRrtCQDaM_7fmVCbBKAwcCUdYLRbSbA/exec";
+        // const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxb_0-EtBUhogdVmAl1s7-w80RbDrUWmr0eDHRrtCQDaM_7fmVCbBKAwcCUdYLRbSbA/exec";
+        // const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwGJOYTqy24sORfb-7E1MTzUUow0_OmTtRnzeyj5hys9rmajAwGIyL_tOV1ptjKCDZd/exec";
+        const GOOGLE_APPS_SCRIPT_URL="https://script.google.com/macros/s/AKfycbz2ObvDFDn2HXA3wdkrdaBOxfBdQ7grhktPJf4T8pym4-MHTokzZTA3Psq70jKrvgAf/exec";
+
+        async function loadWishes() {
+            const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+                method: "GET",
+                cache: "no-store"
+            });
+            if (!response.ok) {
+                throw new Error(`Wish request failed with status ${response.status}`);
+            }
+
+            const data = await response.json();
+            if (data.result !== "success") {
+                throw new Error("Wish endpoint returned an unexpected response");
+            }
+
+            const visibleGuests = Array.isArray(data.publicWishes)
+                ? data.publicWishes
+                : Array.isArray(data.guests)
+                    ? data.guests.filter(guest => {
+                        const isShow = String(guest.isShow || "").trim().toLowerCase();
+                        return guest.isShow === true || ["yes", "true", "1"].includes(isShow);
+                    })
+                    : null;
+
+            if (!visibleGuests) {
+                throw new Error("Wish endpoint did not return a public wishes list");
+            }
+
+            wishCache = visibleGuests
+                .map(guest => ({
+                    name: String(guest.name || "").trim().slice(0, 60),
+                    message: String(guest.message || "").trim().slice(0, 100)
+                }))
+                .filter(wish => wish.message);
+            renderWishes();
+        }
+
+        loadWishes().catch(error => {
+            console.error("Wedding wishes could not be loaded from Google Sheets.", error);
+            if (wishCache.length === 0) {
+                wishEmpty.textContent = "शुभेच्छा लोड होऊ शकल्या नाहीत. कृपया नंतर पुन्हा प्रयत्न करा.";
+                wishEmpty.style.display = "block";
+            }
+        });
 
         // 3. Countdown Timer (Target: 27 Feb 2027, 12:35 PM IST)
         const weddingDate = new Date("2027-02-27T12:35:00+05:30").getTime();
@@ -1285,6 +1836,14 @@
                 modalDesc.innerText = `सस्नेह निमंत्रण स्वीकारल्याबद्दल मनःपूर्वक धन्यवाद, ${nameVal}! आपली माहिती नोंदवली गेली आहे.`;
                 modal.classList.add("active");
 
+                if (messageInput.value.trim()) {
+                    try {
+                        await loadWishes();
+                    } catch (error) {
+                        console.error("RSVP was submitted, but the wish wall could not be refreshed.", error);
+                    }
+                }
+
                 // Reset
                 form.reset();
                 wedCount = 1;
@@ -1309,8 +1868,7 @@
         const currentUrl = encodeURIComponent(window.location.href);
         const shareText = encodeURIComponent(
             "॥ श्री गणेशाय नमः ॥\n\n" +
-            "पायल आणि सिद्धेश यांच्या शुभविवाह व साखरपुडा समारंभाचे हे सस्नेह निमंत्रण!\n\n" +
-            "📅 साखरपुडा: रविवार, २१ फेब्रुवारी २०२७\n" +
+            "पायल आणि सिद्धेश यांच्या शुभविवाहाचे हे सस्नेह निमंत्रण!\n\n" +
             "📅 शुभविवाह: शनिवार, २७ फेब्रुवारी २०२७\n" +
             "📍 ठिकाण: सखूबाई भास्कर हॉल, विरार (पूर्व)\n\n" +
             "लग्नपत्रिका पाहण्यासाठी व आपली उपस्थिती नोंदवण्यासाठी खालील लिंकवर क्लिक करा:\n"
