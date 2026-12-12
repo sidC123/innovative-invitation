@@ -1035,40 +1035,13 @@
 
                 <!-- Event Selection -->
                 <div class="form-group">
-                    <label>तुम्ही कोणत्या समारंभाला उपस्थित राहणार? <span class="req">*</span></label>
-                    <div class="radio-pill-group">
-                        <div class="radio-pill">
-                            <input type="radio" id="eventBoth" name="eventChoice" value="दोन्ही (Both)" checked>
-                            <label for="eventBoth">दोन्ही</label>
-                        </div>
-                        <div class="radio-pill">
-                            <input type="radio" id="eventEngagement" name="eventChoice" value="साखरपुडा (Engagement)">
-                            <label for="eventEngagement">साखरपुडा</label>
-                        </div>
-                        <div class="radio-pill">
-                            <input type="radio" id="eventWedding" name="eventChoice" value="लग्न (Wedding)">
-                            <label for="eventWedding">लग्न</label>
-                        </div>
-                    </div>
+                    <input type="hidden" name="eventChoice" value="लग्न (Wedding)">
                 </div>
 
                 <!-- Dynamic Guest Counters -->
                 <div class="form-group">
                     <label>उपस्थित राहणाऱ्या व्यक्तींची संख्या <span class="req">*</span></label>
-                    <div class="counters-grid two-cols" id="countersGrid">
-
-                        <!-- Engagement Counter Block -->
-                        <div class="counter-block" id="engBlock">
-                            <span class="counter-block-title" id="engBlockTitle">साखरपुडा व्यक्ती</span>
-                            <div class="guest-counter-wrap">
-                                <button type="button" class="counter-btn" id="engMinusBtn"
-                                    aria-label="कमी करा">−</button>
-                                <span class="counter-display" id="engCountDisplay">1</span>
-                                <button type="button" class="counter-btn" id="engPlusBtn" aria-label="वाढवा">+</button>
-                                <input type="hidden" id="engCount" name="engagementCount" value="1">
-                            </div>
-                        </div>
-
+                    <div class="counters-grid" id="countersGrid">
                         <!-- Wedding Counter Block -->
                         <div class="counter-block" id="wedBlock">
                             <span class="counter-block-title" id="wedBlockTitle">लग्न सोहळा व्यक्ती</span>
@@ -1152,10 +1125,10 @@
 
         // 2. Google Apps Script Web App Endpoint
         // const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwJKJb_x9U1J9C8JmFVry2JGsVx2DFIfHn5MyYNklSM7As2SyY3s_KcV-93WX469Gy9/exec";
-        const GOOGLE_APPS_SCRIPT_URL = "";
+        const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxb_0-EtBUhogdVmAl1s7-w80RbDrUWmr0eDHRrtCQDaM_7fmVCbBKAwcCUdYLRbSbA/exec";
 
         // 3. Countdown Timer (Target: 27 Feb 2027, 12:35 PM IST)
-        const weddingDate = new Date("2026-12-28T12:35:00+05:30").getTime();
+        const weddingDate = new Date("2027-02-27T12:35:00+05:30").getTime();
         function updateCountdown() {
             const now = new Date().getTime();
             const difference = weddingDate - now;
@@ -1182,35 +1155,13 @@
         setInterval(updateCountdown, 1000);
 
         // 4. Dynamic Counter Switching Logic
-        let engCount = 1;
         let wedCount = 1;
 
         const countersGrid = document.getElementById("countersGrid");
-        const engBlock = document.getElementById("engBlock");
         const wedBlock = document.getElementById("wedBlock");
-        const engBlockTitle = document.getElementById("engBlockTitle");
-        const wedBlockTitle = document.getElementById("wedBlockTitle");
 
-        const engDisplay = document.getElementById("engCountDisplay");
         const wedDisplay = document.getElementById("wedCountDisplay");
-        const engInput = document.getElementById("engCount");
         const wedInput = document.getElementById("wedCount");
-
-        // Engagement count buttons
-        document.getElementById("engPlusBtn").addEventListener("click", () => {
-            if (engCount < 15) {
-                engCount++;
-                engDisplay.innerText = engCount;
-                engInput.value = engCount;
-            }
-        });
-        document.getElementById("engMinusBtn").addEventListener("click", () => {
-            if (engCount > 1) {
-                engCount--;
-                engDisplay.innerText = engCount;
-                engInput.value = engCount;
-            }
-        });
 
         // Wedding count buttons
         document.getElementById("wedPlusBtn").addEventListener("click", () => {
@@ -1226,30 +1177,6 @@
                 wedDisplay.innerText = wedCount;
                 wedInput.value = wedCount;
             }
-        });
-
-        // Switch view on Radio change
-        document.querySelectorAll('input[name="eventChoice"]').forEach(radio => {
-            radio.addEventListener("change", (e) => {
-                const choice = e.target.value;
-                if (choice.includes("दोन्ही")) {
-                    countersGrid.className = "counters-grid two-cols";
-                    engBlock.style.display = "flex";
-                    wedBlock.style.display = "flex";
-                    engBlockTitle.innerText = "साखरपुडा व्यक्ती";
-                    wedBlockTitle.innerText = "लग्न सोहळा व्यक्ती";
-                } else if (choice.includes("साखरपुडा")) {
-                    countersGrid.className = "counters-grid";
-                    engBlock.style.display = "flex";
-                    wedBlock.style.display = "none";
-                    engBlockTitle.innerText = "साखरपुडा उपस्थित राहणाऱ्या व्यक्ती";
-                } else if (choice.includes("लग्न")) {
-                    countersGrid.className = "counters-grid";
-                    engBlock.style.display = "none";
-                    wedBlock.style.display = "flex";
-                    wedBlockTitle.innerText = "लग्न सोहळा उपस्थित राहणाऱ्या व्यक्ती";
-                }
-            });
         });
 
         // 5. Message Counter (Max 100)
@@ -1333,39 +1260,25 @@
             submitBtn.disabled = true;
             submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> नोंदणी सुरू आहे...`;
 
-            const chosenEvent = form.querySelector('input[name="eventChoice"]:checked').value;
-
-            let finalEngagementCount = "0";
-            let finalWeddingCount = "0";
-
-            if (chosenEvent.includes("दोन्ही")) {
-                finalEngagementCount = engInput.value;
-                finalWeddingCount = wedInput.value;
-            } else if (chosenEvent.includes("साखरपुडा")) {
-                finalEngagementCount = engInput.value;
-                finalWeddingCount = "0";
-            } else if (chosenEvent.includes("लग्न")) {
-                finalEngagementCount = "0";
-                finalWeddingCount = wedInput.value;
-            }
+            const chosenEvent = "लग्न (Wedding)";
+            const finalWeddingCount = wedInput.value;
 
             const payload = {
                 name: nameVal,
                 phone: cleanedPhone,
                 eventChoice: chosenEvent,
-                engagementCount: finalEngagementCount,
                 weddingCount: finalWeddingCount,
                 message: messageInput.value.trim().slice(0, 100),
                 timestamp: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })
             };
 
             try {
-                // await fetch(GOOGLE_APPS_SCRIPT_URL, {
-                //     method: "POST",
-                //     mode: "no-cors",
-                //     headers: { "Content-Type": "text/plain;charset=utf-8" },
-                //     body: JSON.stringify(payload)
-                // });
+                await fetch(GOOGLE_APPS_SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                });
 
                 // Show Confirmation
                 modalHeading.innerText = "धन्यवाद!";
@@ -1374,14 +1287,9 @@
 
                 // Reset
                 form.reset();
-                engCount = 1;
                 wedCount = 1;
-                engDisplay.innerText = "1";
                 wedDisplay.innerText = "1";
-                engInput.value = "1";
                 wedInput.value = "1";
-                countersGrid.className = "counters-grid two-cols";
-                engBlock.style.display = "flex";
                 wedBlock.style.display = "flex";
                 charCounter.innerText = "0 / 100";
             } catch (err) {
